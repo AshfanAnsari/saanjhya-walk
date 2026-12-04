@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SAANJHYA — The Walking Shop · Vol. 01 The Lemon Edit</title>
+<meta name="description" content="Saanjhya — hand block printed, small batch, Made in India. Walk the collection with her. Vol. 01, The Lemon Edit.">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+  @font-face { font-family:'Anton'; src:url('Anton-Regular.ttf') format('truetype'); font-display:swap; }
+  @font-face { font-family:'Jakarta'; src:url('PlusJakartaSans.ttf') format('truetype'); font-display:swap; }
+  @font-face { font-family:'Instrument Serif'; src:url('InstrumentSerif-Regular.ttf') format('truetype'); font-display:swap; }
+  @font-face { font-family:'Instrument Serif'; src:url('InstrumentSerif-Italic.ttf') format('truetype'); font-style:italic; font-display:swap; }
+
+  :root{
+    --ground:#F4EFE6; --paper:#F6F4EF; --ink:#121210; --pink:#E84393; --blush:#F2D7E0;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:auto; }
+  body { background:#E8E4DA; font-family:'Jakarta','Helvetica Neue',Arial,sans-serif; color:var(--ink);
+         -webkit-font-smoothing:antialiased; }
+  .vh { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+
+  /* ═══ scroll track + pinned stage ═══ */
+  .scrolly { height:800vh; position:relative; }
+  .stage { position:relative; height:100dvh; overflow:hidden; container-type:size;
+           background:radial-gradient(130% 95% at 50% 38%, #F8F5EF 52%, #F0E9DA 100%); }
+
+  /* ═══ the world strip (moves behind her) ═══ */
+  .world { position:absolute; top:0; left:0; height:100%; width:700%; z-index:1; will-change:transform; }
+  .ground { position:absolute; left:0; right:0; bottom:11.4cqh; border-top:1.5px solid rgba(18,18,16,.30); }
+  .ground2 { position:absolute; left:0; right:0; bottom:10.2cqh; border-top:1px dashed rgba(18,18,16,.14); }
+  .zone { position:absolute; top:0; height:100%; width:14.285714%; border-left:1px solid rgba(18,18,16,.06); }
+  .zone .ring { position:absolute; border:1.5px solid rgba(18,18,16,.12); border-radius:50%; }
+  .zone .ring.blush { border-color:rgba(232,67,147,.16); }
+  .zone .plus { position:absolute; color:var(--pink); font-weight:800; font-size:15px; letter-spacing:.5em; opacity:.55; }
+  .zone .zoneno { position:absolute; top:15.5%; font-size:11px; font-weight:800; letter-spacing:.3em; color:rgba(18,18,16,.38); text-transform:uppercase; }
+  .zone .sq { position:absolute; width:9px; height:9px; background:var(--pink); opacity:.7; }
+
+  /* ═══ fabric panels (parallax, behind her) ═══ */
+  .fabric { position:absolute; left:50%; top:8.5%; z-index:3; width:min(86vw,600px); height:47cqh;
+            border-radius:14px; overflow:hidden; border:1px solid rgba(18,18,16,.85);
+            box-shadow:10px 12px 0 rgba(18,18,16,.14); opacity:0; background:var(--blush); }
+  .fabric img { width:100%; height:100%; object-fit:cover; display:block; }
+  .fab1 img { object-position:50% 32%; transform:scale(1.9); }
+  .fab2 img { object-position:50% 42%; transform:scale(1.9); }
+  .fab3 img { object-position:50% 38%; transform:scale(1.9); }
+  .fab4 img { object-position:50% 42%; transform:scale(1.9); }
+  .fab5 img { object-position:50% 38%; transform:scale(1.9); }
+
+  /* ═══ giant word ═══ */
+  .word { position:absolute; left:0; right:0; top:29%; z-index:2; text-align:center;
+          font-family:'Anton','Arial Narrow',sans-serif; font-size:23.5cqw; line-height:1;
+          letter-spacing:.005em; transform:scaleY(1.22); transform-origin:50% 50%; white-space:nowrap; }
+
+  /* ═══ her ═══ */
+  .girlShadow { position:absolute; left:50%; bottom:10.4cqh; z-index:4; width:36cqh; height:3.8cqh;
+                transform:translateX(-50%); border-radius:50%;
+                background:radial-gradient(50% 50% at 50% 50%, rgba(18,18,16,.30), rgba(18,18,16,0) 68%); }
+  .herBox { position:absolute; left:50%; bottom:11.1cqh; z-index:5; height:60cqh; aspect-ratio:566/986;
+            transform:translateX(-50%); }
+  .herBox video, .herBox canvas { position:absolute; inset:0; width:100%; height:100%; }
+  .herBox video { object-fit:cover; }
+  .herBox canvas { opacity:0; }
+
+  /* ═══ header (poster language) ═══ */
+  .hd { position:absolute; top:0; left:0; right:0; z-index:9; display:flex; justify-content:space-between;
+        align-items:flex-start; padding:2.6cqh 5vw 0; }
+  .logo { display:flex; align-items:center; gap:11px; }
+  .smark { width:38px; height:38px; border-radius:50%; background:var(--ink); color:#F6F4EF; flex:none;
+           display:flex; align-items:center; justify-content:center;
+           font-family:Georgia,'Times New Roman',serif; font-style:italic; font-size:20px; }
+  .logotext { font-size:13px; font-weight:800; letter-spacing:.3em; line-height:1.5; }
+  .logosub { font-size:8.5px; font-weight:800; letter-spacing:.24em; color:rgba(18,18,16,.55); }
+  .hdright { display:flex; align-items:center; gap:14px; }
+  .vol { display:none; font-size:11px; font-weight:800; letter-spacing:.26em; }
+  .vol .sq { color:var(--pink); }
+  .menuBtn { width:40px; height:40px; border-radius:50%; border:1.5px solid rgba(18,18,16,.75);
+             background:transparent; cursor:pointer; display:flex; flex-direction:column;
+             align-items:center; justify-content:center; gap:5px; }
+  .menuBtn i { display:block; width:16px; height:1.6px; background:var(--ink); }
+
+  /* ═══ landing ═══ */
+  .landing { position:absolute; left:5vw; top:12cqh; z-index:6; max-width:min(80vw,440px); }
+  .small-line { font-size:10px; font-weight:800; letter-spacing:.3em; text-transform:uppercase; }
+  .small-line .sq { color:var(--pink); }
+  .headline { font-family:'Instrument Serif',Georgia,serif; font-style:italic; font-weight:400;
+              font-size:clamp(31px,8.6vw,56px); line-height:1.1; margin-top:12px; }
+  .cue { position:absolute; left:50%; bottom:3.4cqh; z-index:6; transform:translateX(-50%); text-align:center; }
+  .cue .txt { font-size:10px; font-weight:800; letter-spacing:.3em; white-space:nowrap; }
+  .cue .line { position:relative; width:64px; height:1px; background:rgba(18,18,16,.30); margin:11px auto 0; }
+  .cue .dot { position:absolute; top:-2.5px; left:0; width:6px; height:6px; border-radius:50%;
+              background:var(--pink); animation:cueTravel 1.6s ease-in-out infinite alternate; }
+  @keyframes cueTravel { from { transform:translateX(0); } to { transform:translateX(58px); } }
+
+  /* ═══ stop cards (label-card atom) ═══ */
+  .card { position:absolute; z-index:8; left:4vw; right:4vw; bottom:3cqh; opacity:0;
+          background:#fff; border:1px solid var(--ink); border-radius:12px;
+          box-shadow:6px 6px 0 rgba(18,18,16,.9); padding:15px 18px 16px; }
+  .card .no { font-size:11px; font-weight:800; letter-spacing:.18em; text-transform:uppercase;
+              display:flex; align-items:center; gap:8px; }
+  .card .no .sq { width:9px; height:9px; background:var(--pink); flex:none; }
+  .card h3 { font-size:21px; font-weight:800; letter-spacing:.01em; margin:8px 0 5px; }
+  .card .sizes { font-size:12px; font-weight:600; letter-spacing:.14em; color:rgba(18,18,16,.6); }
+  .card .dm { display:inline-block; margin-top:11px; font-size:13px; font-weight:800; color:var(--ink);
+              text-decoration:underline; text-underline-offset:4px; }
+  .card .dm .arr { color:var(--pink); text-decoration:none; }
+
+  /* ═══ finale ═══ */
+  .finale { position:absolute; inset:0; z-index:8; opacity:0; pointer-events:none; }
+  .fin-top { position:absolute; top:12.5cqh; left:0; right:0; text-align:center; padding:0 6vw; }
+  .finale .fsign { font-family:'Anton',sans-serif; font-size:19px; letter-spacing:.22em; }
+  .finale .ftag { font-family:'Instrument Serif',Georgia,serif; font-style:italic; font-size:24px; margin-top:6px; }
+  .dmBtn { position:absolute; bottom:3.4cqh; left:50%; transform:translateX(-50%); pointer-events:auto;
+           display:inline-flex; align-items:center; justify-content:center; min-height:52px;
+           background:var(--pink); color:#fff; font-size:15px; font-weight:800; letter-spacing:.06em;
+           padding:16px 34px; border-radius:999px; text-decoration:none; white-space:nowrap;
+           box-shadow:0 12px 30px rgba(232,67,147,.35); }
+  .static .dmBtn { position:static; transform:none; }
+
+  /* ═══ progress rail ═══ */
+  .rail { position:absolute; right:13px; top:50%; transform:translateY(-50%); z-index:9;
+          display:flex; flex-direction:column; gap:9px; }
+  .rail i { width:7px; height:7px; border-radius:99px; background:rgba(18,18,16,.26); transition:all .35s ease; }
+  .rail i.on { background:var(--pink); height:22px; }
+
+  @media (max-width:767px) {
+    .zone0no { display:none; }
+    .small-line { font-size:9.5px; white-space:nowrap; }
+  }
+
+  /* ═══ desktop ═══ */
+  @media (min-width:768px) {
+    .word { font-size:34.5cqh; top:28%; }
+    .herBox { height:66cqh; bottom:11cqh; }
+    .girlShadow { width:42cqh; }
+    .fabric { top:10%; height:56cqh; width:min(44vw,620px); }
+    .landing { top:auto; bottom:17.5cqh; }
+    .card { left:auto; right:6vw; bottom:15cqh; width:340px; }
+    .vol { display:block; }
+    .logosub { display:none; }
+    .rail { right:26px; }
+    .hd { padding-left:3.5vw; padding-right:3.5vw; }
+    .landing { left:3.5vw; }
+  }
+
+  /* ═══ static (reduced motion) ═══ */
+  .static { display:none; }
+  @media (prefers-reduced-motion: reduce) {
+    .scrolly { display:none; }
+    .static { display:block; background:var(--ground); }
+    .static .s-hero { padding:56px 22px 30px; text-align:center; }
+    .static .s-hero img { height:44vh; width:auto; }
+    .static .s-hero .headline { margin-top:14px; }
+    .static .s-card { background:#fff; border:1px solid var(--ink); border-radius:12px;
+                      box-shadow:6px 6px 0 rgba(18,18,16,.9); margin:22px 16px; padding:14px; }
+    .static .s-card img { width:100%; height:230px; object-fit:cover; border-radius:8px; display:block; }
+    .static .s-fin { text-align:center; padding:26px 22px 70px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="scrolly" id="scrolly">
+  <section class="stage" id="stage" aria-label="Saanjhya — The Walking Shop">
+    <h1 class="vh">Saanjhya — The Walking Shop. Vol. 01, The Lemon Edit. Hand block printed in India.</h1>
+
+    <!-- the world that moves behind her -->
+    <div class="world" id="world">
+      <div class="ground"></div><div class="ground2"></div>
+      <!-- zone 0 · landing -->
+      <div class="zone" style="left:0%">
+        <div class="ring" style="width:34cqh;height:34cqh;right:6%;top:9%"></div>
+        <div class="plus" style="left:8%;top:20%">+ + +</div>
+        <div class="zoneno zone0no" style="left:8%">The Walk Begins</div>
+      </div>
+      <!-- zone 1 · stop 1 -->
+      <div class="zone" style="left:14.2857%">
+        <div class="ring blush" style="width:44cqh;height:44cqh;left:-6%;top:5%"></div>
+        <div class="sq" style="left:10%;top:64%"></div>
+        <div class="zoneno" style="left:8%">Stop 01</div>
+      </div>
+      <!-- zone 2 · stop 2 -->
+      <div class="zone" style="left:28.5714%">
+        <div class="ring" style="width:26cqh;height:26cqh;right:10%;top:13%"></div>
+        <div class="plus" style="right:9%;top:58%">+ + +</div>
+        <div class="zoneno" style="left:8%">Stop 02</div>
+      </div>
+      <!-- zone 3 · stop 3 -->
+      <div class="zone" style="left:42.8571%">
+        <div class="ring blush" style="width:38cqh;height:38cqh;left:2%;top:7%"></div>
+        <div class="sq" style="right:12%;top:70%"></div>
+        <div class="zoneno" style="left:8%">Stop 03</div>
+      </div>
+      <!-- zone 4 · stop 4 -->
+      <div class="zone" style="left:57.1428%">
+        <div class="ring" style="width:30cqh;height:30cqh;right:4%;top:10%"></div>
+        <div class="plus" style="left:9%;top:62%">+ + +</div>
+        <div class="zoneno" style="left:8%">Stop 04</div>
+      </div>
+      <!-- zone 5 · stop 5 -->
+      <div class="zone" style="left:71.4285%">
+        <div class="ring blush" style="width:42cqh;height:42cqh;left:-4%;top:6%"></div>
+        <div class="sq" style="left:12%;top:68%"></div>
+        <div class="zoneno" style="left:8%">Stop 05</div>
+      </div>
+      <!-- zone 6 · finale -->
+      <div class="zone" style="left:85.7142%">
+        <div class="ring" style="width:36cqh;height:36cqh;right:8%;top:9%"></div>
+        <div class="plus" style="left:10%;top:24%">+ + +</div>
+        <div class="zoneno" style="left:8%">The Finish</div>
+      </div>
+    </div>
+
+    <!-- fabric panels -->
+    <div class="fabric fab1"><img src="prod1.jpg" alt="Lemon Print Shirt — fabric close-up"></div>
+    <div class="fabric fab2"><img src="prod2.jpg" alt="Asmani Linen Co-Ord Set — fabric close-up"></div>
+    <div class="fabric fab3"><img src="prod3.jpg" alt="Chandni White Linen Kurti — fabric close-up"></div>
+    <div class="fabric fab4"><img src="prod4.jpg" alt="Yellow Bloom Dress — fabric close-up"></div>
+    <div class="fabric fab5"><img src="prod5.jpg" alt="Polka Dress — fabric close-up"></div>
+
+    <div class="word" id="word" aria-hidden="true">SAANJHYA</div>
+
+    <div class="girlShadow"></div>
+    <div class="herBox">
+      <video id="emote" muted playsinline autoplay preload="auto" src="girl.webm"></video>
+      <canvas id="walk" width="566" height="986" aria-label="Her walk, driven by your scroll"></canvas>
+    </div>
+
+    <!-- landing -->
+    <div class="landing" id="landing">
+      <div class="small-line"><span class="sq">■</span>&nbsp; Hand Block Printed · Made in India</div>
+      <h2 class="headline">Where Simplicity<br>Meets Style.</h2>
+    </div>
+    <div class="cue" id="cue">
+      <div class="txt">SCROLL — WALK WITH HER</div>
+      <div class="line"><div class="dot"></div></div>
+    </div>
+
+    <!-- stop cards -->
+    <article class="card" id="card1">
+      <div class="no"><span class="sq"></span> 01 · Hand Block Printed</div>
+      <h3>Lemon Print Shirt</h3>
+      <div class="sizes">SIZES&nbsp; S · M · L · XL</div>
+      <a class="dm" href="https://ig.me/m/saanjhya.officialindia" target="_blank" rel="noopener">DM TO ORDER <span class="arr">↗</span></a>
+    </article>
+    <article class="card" id="card2">
+      <div class="no"><span class="sq"></span> 02 · Hand Block Printed</div>
+      <h3>Asmani Linen Co-Ord Set</h3>
+      <div class="sizes">SIZES&nbsp; S · M · L · XL</div>
+      <a class="dm" href="https://ig.me/m/saanjhya.officialindia" target="_blank" rel="noopener">DM TO ORDER <span class="arr">↗</span></a>
+    </article>
+    <article class="card" id="card3">
+      <div class="no"><span class="sq"></span> 03 · Hand Block Printed</div>
+      <h3>Chandni White Linen Kurti</h3>
+      <div class="sizes">SIZES&nbsp; S · M · L · XL</div>
+      <a class="dm" href="https://ig.me/m/saanjhya.officialindia" target="_blank" rel="noopener">DM TO ORDER <span class="arr">↗</span></a>
+    </article>
+    <article class="card" id="card4">
+      <div class="no"><span class="sq"></span> 04 · Hand Block Printed</div>
+      <h3>Yellow Bloom Dress</h3>
+      <div class="sizes">SIZES&nbsp; S · M · L · XL</div>
+      <a class="dm" href="https://ig.me/m/saanjhya.officialindia" target="_blank" rel="noopener">DM TO ORDER <span class="arr">↗</span></a>
+    </article>
+    <article class="card" id="card5">
+      <div class="no"><span class="sq"></span> 05 · Hand Block Printed</div>
+      <h3>Polka Dress</h3>
+      <div class="sizes">SIZES&nbsp; S · M · L · XL</div>
+      <a class="dm" href="https://ig.me/m/saanjhya.officialindia" target="_blank" rel="noopener">DM TO ORDER <span class="arr">↗</span></a>
+    </article>
+
+    <!-- finale -->
+    <div class="finale" id="finale">
+      <div class="fin-top">
+        <div class="fsign">SAANJHYA</div>
+        <div class="ftag">Where Simplicity Meets Style.</div>
+      </div>
+      <a class="dmBtn" href="https://ig.me/m/saanjhya.officialindia" target="_blank" rel="noopener">DM TO ORDER</a>
+    </div>
+
+    <header class="hd">
+      <div class="logo">
+        <div class="smark">S</div>
+        <div>
+          <div class="logotext">SAANJHYA</div>
+          <div class="logosub">VOL. 01 — THE LEMON EDIT</div>
+        </div>
+      </div>
+      <div class="hdright">
+        <div class="vol"><span class="sq">■</span>&nbsp; VOL. 01 — THE LEMON EDIT</div>
+        <button class="menuBtn" aria-label="Menu"><i></i><i></i></button>
+      </div>
+    </header>
+
+    <nav class="rail" id="rail" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></nav>
+  </section>
+</div>
+
+<!-- ═══ reduced-motion: stacked, static, everything visible ═══ -->
+<section class="static" aria-label="Saanjhya — The Walking Shop (static)">
+  <div class="s-hero">
+    <div class="small-line"><span class="sq">■</span>&nbsp; Hand Block Printed · Made in India</div>
+    <div><img src="f30.png" alt="Saanjhya — the model, standing"></div>
+    <h2 class="headline">Where Simplicity Meets Style.</h2>
+  </div>
+  <article class="s-card">
+    <img src="prod1.jpg" alt="Lemon Print Shirt">
+    <div class="no" style="margin-top:12px;font-size:11px;font-weight:800;letter-spacing:.18em;">01 · HAND BLOCK PRINTED</div>
+    <h3 style="font-size:21px;margin:8px 0 5px;">Lemon Print Shirt</h3>
+    <div class="sizes" style="font-size:12px;font-weight:600;letter-spacing:.14em;color:rgba(18,18,16,.6);">SIZES&nbsp; S · M · L · XL</div>
+    <a class="dm" style="display:inline-block;margin-top:11px;font-size:13px;font-weight:800;color:#121210;" href="https://ig.me/m/saanjhya.officialindia">DM TO ORDER ↗</a>
+  </article>
+  <article class="s-card">
+    <img src="prod2.jpg" alt="Asmani Linen Co-Ord Set">
+    <div style="margin-top:12px;font-size:11px;font-weight:800;letter-spacing:.18em;">02 · HAND BLOCK PRINTED</div>
+    <h3 style="font-size:21px;margin:8px 0 5px;">Asmani Linen Co-Ord Set</h3>
+    <div style="font-size:12px;font-weight:600;letter-spacing:.14em;color:rgba(18,18,16,.6);">SIZES&nbsp; S · M · L · XL</div>
+    <a style="display:inline-block;margin-top:11px;font-size:13px;font-weight:800;color:#121210;" href="https://ig.me/m/saanjhya.officialindia">DM TO ORDER ↗</a>
+  </article>
+  <article class="s-card">
+    <img src="prod3.jpg" alt="Chandni White Linen Kurti">
+    <div style="margin-top:12px;font-size:11px;font-weight:800;letter-spacing:.18em;">03 · HAND BLOCK PRINTED</div>
+    <h3 style="font-size:21px;margin:8px 0 5px;">Chandni White Linen Kurti</h3>
+    <div style="font-size:12px;font-weight:600;letter-spacing:.14em;color:rgba(18,18,16,.6);">SIZES&nbsp; S · M · L · XL</div>
+    <a style="display:inline-block;margin-top:11px;font-size:13px;font-weight:800;color:#121210;" href="https://ig.me/m/saanjhya.officialindia">DM TO ORDER ↗</a>
+  </article>
+  <article class="s-card">
+    <img src="prod4.jpg" alt="Yellow Bloom Dress">
+    <div style="margin-top:12px;font-size:11px;font-weight:800;letter-spacing:.18em;">04 · HAND BLOCK PRINTED</div>
+    <h3 style="font-size:21px;margin:8px 0 5px;">Yellow Bloom Dress</h3>
+    <div style="font-size:12px;font-weight:600;letter-spacing:.14em;color:rgba(18,18,16,.6);">SIZES&nbsp; S · M · L · XL</div>
+    <a style="display:inline-block;margin-top:11px;font-size:13px;font-weight:800;color:#121210;" href="https://ig.me/m/saanjhya.officialindia">DM TO ORDER ↗</a>
+  </article>
+  <article class="s-card">
+    <img src="prod5.jpg" alt="Polka Dress">
+    <div style="margin-top:12px;font-size:11px;font-weight:800;letter-spacing:.18em;">05 · HAND BLOCK PRINTED</div>
+    <h3 style="font-size:21px;margin:8px 0 5px;">Polka Dress</h3>
+    <div style="font-size:12px;font-weight:600;letter-spacing:.14em;color:rgba(18,18,16,.6);">SIZES&nbsp; S · M · L · XL</div>
+    <a style="display:inline-block;margin-top:11px;font-size:13px;font-weight:800;color:#121210;" href="https://ig.me/m/saanjhya.officialindia">DM TO ORDER ↗</a>
+  </article>
+  <div class="s-fin">
+    <div style="font-family:'Anton',sans-serif;font-size:19px;letter-spacing:.22em;">SAANJHYA</div>
+    <div style="font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:24px;margin-top:6px;">Where Simplicity Meets Style.</div>
+    <a class="dmBtn" href="https://ig.me/m/saanjhya.officialindia">DM TO ORDER</a>
+  </div>
+</section>
+
+<script src="gsap.min.js"></script>
+<script src="ScrollTrigger.min.js"></script>
+<script>
+(function () {
+  var RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var video = document.getElementById('emote');
+
+  /* ── emote: play once and hold; swap to baked MP4 if alpha video unsupported (poster-hero probe) ── */
+  function tryPlay() { var pr = video.play(); if (pr) pr.catch(function(){}); }
+  video.addEventListener('loadeddata', function () {
+    try {
+      var c = document.createElement('canvas'); c.width = 60; c.height = 108;
+      var x = c.getContext('2d', { willReadFrequently: true });
+      x.drawImage(video, 0, 0, 60, 108);
+      if (x.getImageData(2, 2, 1, 1).data[3] > 12) { video.src = 'girl-baked.mp4'; }
+    } catch (e) {}
+  }, { once: true });
+
+  if (RM || !window.gsap || !window.ScrollTrigger) { return; }
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* ── walk frames: preload all 31, draw on canvas ── */
+  var frames = [], cv = document.getElementById('walk'), cx = cv.getContext('2d');
+  var cur = -1;
+  function draw(i) {
+    if (i === cur) return;
+    var im = frames[i];
+    if (!im || !im.complete || !im.naturalWidth) return;
+    cx.clearRect(0, 0, 566, 986);
+    cx.drawImage(im, 0, 0, 566, 986);
+    cur = i;
+  }
+  for (var k = 0; k < 31; k++) {
+    (function (k) {
+      var im = new Image();
+      im.onload = function () { if (k === 30) draw(30); };
+      im.src = 'f' + (k < 10 ? '0' : '') + k + '.png';
+      frames[k] = im;
+    })(k);
+  }
+  /* freeze frame = loop 30 (r0089): near-standing and clean — loop 0 (r0059)
+     carries a green spill streak between her legs, so stops land on 30. */
+  var walk = { f: -1 };
+  function drawWalk() { draw(((Math.round(walk.f) % 31) + 31) % 31); }
+
+  /* ── opening: texts fade in only. No zoom, no push, she does not move. ── */
+  gsap.from('.hd', { opacity: 0, duration: 0.9, ease: 'power2.out' }, 0.1);
+  gsap.from('.landing .small-line', { opacity: 0, duration: 0.9, ease: 'power2.out' }, 0.3);
+  gsap.from('.landing .headline', { opacity: 0, duration: 1.1, ease: 'power2.out' }, 0.5);
+  gsap.from('.cue', { opacity: 0, duration: 0.9, ease: 'power2.out' }, 0.85);
+  gsap.from('.rail', { opacity: 0, duration: 0.9, ease: 'power2.out' }, 0.85);
+
+  /* ── the scroll timeline (100 units = full journey) ── */
+  var dots = document.querySelectorAll('.rail i');
+  var tl = gsap.timeline({
+    defaults: { ease: 'none' },
+    scrollTrigger: {
+      trigger: '#scrolly', start: 'top top', end: 'bottom bottom',
+      scrub: 0.5, pin: '#stage', anticipatePin: 1, invalidateOnRefresh: true,
+      onUpdate: function (self) {
+        var idx = Math.min(6, Math.round(self.progress * 6));
+        dots.forEach(function (d, i) { d.classList.toggle('on', i === idx); });
+      }
+    }
+  });
+
+  var enterX = function () { return window.innerWidth * 0.62; };
+  var exitX  = function () { return -window.innerWidth * 0.62; };
+
+  /* landing out, emote → walk crossfade */
+  tl.fromTo('#landing', { opacity: 1 }, { opacity: 0, duration: 3 }, 4)
+    .fromTo('#cue', { opacity: 1 }, { opacity: 0, duration: 3 }, 4)
+    .fromTo('#emote', { opacity: 1 }, { opacity: 0, duration: 3 }, 5.5)
+    .fromTo('#walk', { opacity: 0 }, { opacity: 1, duration: 3 }, 5.5)
+  /* the world moves */
+    .fromTo('#world', { x: '0vw' }, { x: '-600vw', duration: 84, ease: 'none' }, 8);
+
+  /* walk segments: travel = 2 full loops (62 frames); stops freeze on loop frame 30.
+     walk.f starts at -1 so every travel lands on f ≡ 30 (mod 31). */
+  var centres = [20, 35, 50, 65, 80];
+  var segStart = 8, f = -1;
+  centres.forEach(function (C, i) {
+    var travelEnd = C - 3.5;
+    f += 62;
+    tl.to(walk, { f: f, duration: travelEnd - segStart, ease: 'power1.inOut', onUpdate: drawWalk }, segStart);
+    tl.to(walk, { f: f, duration: 7, ease: 'none', onUpdate: drawWalk }, C - 3.5); /* frozen at the stop */
+    segStart = C + 3.5;
+  });
+  f += 31;
+  tl.to(walk, { f: f, duration: 90 - segStart, ease: 'power1.out', onUpdate: drawWalk }, segStart);
+
+  /* fabric panels + cards per stop */
+  centres.forEach(function (C, i) {
+    var fab = '.fab' + (i + 1), card = '#card' + (i + 1), img = fab + ' img';
+    var tilt = (i % 2 === 0) ? -1.5 : 1.5;
+    gsap.set(fab, { xPercent: -50, x: enterX() });
+    tl.fromTo(fab, { x: enterX, opacity: 0 }, { x: 0, opacity: 1, duration: 4.5, ease: 'power2.out' }, C - 6.5)
+      .to(fab, { x: exitX, opacity: 0, duration: 4.5, ease: 'power2.in' }, C + 2)
+      .fromTo(img, { x: -18 }, { x: 18, duration: 13, ease: 'none' }, C - 6.5)
+      .fromTo(card, { y: 36, opacity: 0, rotation: 0 },
+              { y: 0, opacity: 1, rotation: tilt, duration: 2, ease: 'power2.out' }, C - 2.5)
+      .to(card, { y: 36, opacity: 0, rotation: 0, duration: 2, ease: 'power2.in' }, C + 1.4);
+  });
+
+  /* finale: walk → emote wave, sign-off + the one pink button */
+  function restartEmote() {
+    if (video.ended || video.paused) {
+      try { video.currentTime = 0; } catch (e) {}
+      tryPlay();
+    }
+  }
+  tl.to('#walk', { opacity: 0, duration: 3 }, 88)
+    .fromTo('#emote', { opacity: 0 }, { opacity: 1, duration: 3 }, 88)
+    .call(restartEmote, null, 88.5)
+    .fromTo('.finale', { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 4, ease: 'power2.out' }, 91.5)
+    .to({}, { duration: 4.5 }, 95.5); /* hold to 100 */
+})();
+</script>
+</body>
+</html>
